@@ -1,12 +1,16 @@
 import { configureStore}  from '@reduxjs/toolkit'
 import  counterSlice  from './features/counterSlice'
+import { productApi } from './features/products/productApi'
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
          // Add your reducers here
-         counter: counterSlice
+         counter: counterSlice, 
+          // productApi: fakeApi.reducer,  --- IGNORE ---
+        [productApi.reducerPath]: productApi.reducer
     },
+    middleware:(getDefaultMiddleware) => getDefaultMiddleware().concat(productApi.middleware)
   })
 }
 
