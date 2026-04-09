@@ -1,6 +1,7 @@
 "use client";
 
 import { useGetProductsQuery } from "@/lib/features/products/productApi";
+// import { useGetProductsQuery } from "@/lib/features/products/productApi";
 import Link from "next/link";
 
 export default function ProductList() {
